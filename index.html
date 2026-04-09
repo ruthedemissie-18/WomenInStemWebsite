@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time Travel, But Make It Women in STEM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700;1,9..144,900&family=DM+Serif+Display:ital@0;1&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --navy:   #0f1a6e;
+  --cobalt: #1a2da8;
+  --ink:    #0a1040;
+  --cream:  #f5f0e4;
+  --offwhite: #faf8f2;
+  --brick:  #c43a1a;
+  --amber:  #d4820a;
+  --muted:  #6a7080;
+  --border: rgba(15,26,110,0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Libre Baskerville', serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════════════
+   HALFTONE SVG TEXTURE UTILITIES
+══════════════════════════════════════ */
+.halftone-bg {
+  position: relative;
+}
+.halftone-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1.2px, transparent 1.2px);
+  background-size: 8px 8px;
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Dense halftone for hero areas */
+.halftone-dense::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+  opacity: 0.13;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════
+   INTRO PAGE
+══════════════════════════════════════ */
+#intro {
+  position: fixed; inset: 0; z-index: 1000;
+  background: var(--cream);
+  display: flex; align-items: stretch;
+  transition: opacity 0.8s ease;
+  overflow: hidden;
+}
+#intro.hidden { opacity: 0; pointer-events: none; }
+
+/* left ink panel */
+.intro-left {
+  width: 42%;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.intro-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.18) 1.4px, transparent 1.4px);
+  background-size: 7px 7px;
+}
+.intro-left-number {
+  position: absolute;
+  bottom: -0.1em; left: -0.05em;
+  font-family: 'Fraunces', serif;
+  font-size: clamp(14rem, 22vw, 20rem);
+  font-weight: 900;
+  color: rgba(255,255,255,0.06);
+  line-height: 1;
+  user-select: none;
+  letter-spacing: -0.04em;
+}
+.intro-left-label {
+  position: absolute;
+  top: 2.5rem; left: 2.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.28em;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+}
+.intro-left-rule {
+  position: absolute;
+  top: 50%; left: 2.5rem; right: 2.5rem;
+  height: 1px;
+  background: rgba(255,255,255,0.15);
+}
+.intro-left-accent {
+  position: absolute;
+  bottom: 3rem; left: 2.5rem;
+  width: 48px; height: 4px;
+  background: var(--brick);
+  border-radius: 2px;
+}
+
+/* right content panel */
+.intro-right {
+  flex: 1;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  padding: 4rem 4rem 4rem 5rem;
+  position: relative;
+}
+.intro-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1px, transparent 1px);
+  background-size: 10px 10px;
+  opacity: 0.05;
+  pointer-events: none;
+}
+.intro-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem; letter-spacing: 0.3em;
+  color: var(--muted); margin-bottom: 2rem;
+  text-transform: uppercase;
+  animation: fadeUp 1s 0.3s ease both;
+}
+.intro-title {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 5vw, 5rem);
+  line-height: 0.95;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  animation: fadeUp 1s 0.45s ease both;
+}
+.intro-title .t-italic {
+  font-style: italic;
+  color: var(--cobalt);
+  display: block;
+}
+.intro-title .t-brick {
+  color: var(--brick);
+  display: block;
+}
+.intro-subtitle {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 380px;
+  margin-bottom: 3rem;
+  animation: fadeUp 1s 0.6s ease both;
+  border-left: 3px solid var(--brick);
+  padding-left: 1.2rem;
+}
+.enter-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 1rem 2.2rem;
+  background: var(--navy);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: none; cursor: pointer;
+  transition: all 0.25s;
+  animation: fadeUp 1s 0.75s ease both;
+  position: relative; z-index: 1;
+}
+.enter-btn::after {
+  content: '→';
+  font-size: 1.1rem; letter-spacing: 0;
+  transition: transform 0.25s;
+}
+.enter-btn:hover { background: var(--cobalt); }
+.enter-btn:hover::after { transform: translateX(4px); }
+
+/* decorative elements on intro */
+.intro-deco-line {
+  position: absolute;
+  width: 1px;
+  background: var(--border);
+  animation: growLine 1.4s 1s ease both;
+}
+@keyframes growLine {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes floatEl {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  33%  { transform: translate(6px, -12px) rotate(3deg); }
+  66%  { transform: translate(-8px, 8px) rotate(-2deg); }
+  100% { transform: translate(4px, -6px) rotate(1deg); }
+}
+@keyframes binaryRise {
+  0%   { transform: translateY(0); opacity: 0.12; }
+  80%  { opacity: 0.08; }
+  100% { transform: translateY(-160px); opacity: 0; }
+}
+@keyframes spinSlow {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to   { transform: translateX(-50%) rotate(360deg); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   MAIN SITE
+══════════════════════════════════════ */
+#main { opacity: 0; pointer-events: none; transition: opacity 0.8s; }
+#main.visible { opacity: 1; pointer-events: all; }
+
+/* ══════════════════════════════════════
+   HEADER
+══════════════════════════════════════ */
+header {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--cream);
+  border-bottom: 1.5px solid var(--border);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 1.5rem;
+  padding: 0 2.5rem;
+  height: 62px;
+}
+header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 0.8px, transparent 0.8px);
+  background-size: 8px 8px;
+  opacity: 0.04;
+  pointer-events: none;
+}
+
+.hdr-logo {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  position: relative; z-index: 1;
+}
+.hdr-logo span {
+  font-style: italic;
+  color: var(--brick);
+}
+
+.search-wrap {
+  position: relative;
+  max-width: 280px; margin: 0 auto; width: 100%;
+  z-index: 1;
+}
+#search-input {
+  width: 100%;
+  padding: 0.48rem 1rem;
+  border: 1.5px solid var(--border);
+  border-bottom: 2px solid var(--navy);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.78rem;
+  outline: none;
+  transition: border-color 0.2s;
+  border-radius: 0;
+}
+#search-input:focus { border-color: var(--cobalt); border-bottom-color: var(--cobalt); }
+#search-input::placeholder { color: var(--muted); }
+
+.search-tip {
+  position: absolute; top: calc(100% + 6px); left: 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem; color: var(--brick);
+  white-space: nowrap; opacity: 0;
+  pointer-events: none; transition: opacity 0.3s;
+}
+.search-tip.show { opacity: 1; }
+
+.century-tabs {
+  display: flex; gap: 2px;
+  position: relative; z-index: 1;
+}
+.tab-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem; letter-spacing: 0.12em;
+  color: var(--muted); background: none; border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer; position: relative;
+  text-transform: uppercase;
+  font-weight: 400;
+  text-decoration: none;
+  outline: none;
+}
+.tab-btn:hover { color: var(--ink); }
+
+/* ══════════════════════════════════════
+   STAGE & ERA BG
+══════════════════════════════════════ */
+#stage {
+  min-height: calc(100vh - 62px);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2.5rem 0 2rem;
+  position: relative; overflow: hidden;
+}
+
+.era-bg {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(12rem, 28vw, 22rem);
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(15,26,110,0.07);
+  letter-spacing: -0.04em;
+  pointer-events: none; user-select: none;
+  white-space: nowrap; line-height: 1;
+  transition: opacity 0.5s;
+}
+
+/* vertical rule lines flanking carousel */
+#stage::before, #stage::after {
+  content: '';
+  position: absolute;
+  top: 10%; bottom: 10%;
+  width: 1px;
+  background: var(--border);
+}
+#stage::before { left: 5%; }
+#stage::after  { right: 5%; }
+
+/* ══════════════════════════════════════
+   CAROUSEL
+══════════════════════════════════════ */
+.carousel-wrap {
+  position: relative; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 72px; overflow: visible;
+}
+.carousel-track {
+  display: flex; align-items: center; gap: 22px;
+}
+
+.arr-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px;
+  background: var(--navy); color: var(--cream);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1.3rem;
+  transition: all 0.22s; z-index: 10;
+}
+.arr-btn:hover { background: var(--brick); }
+.arr-btn.left { left: 12px; }
+.arr-btn.right { right: 12px; }
+
+/* ══════════════════════════════════════
+   SIDE CARDS
+══════════════════════════════════════ */
+.side-card {
+  width: 175px; flex-shrink: 0;
+  background: var(--offwhite);
+  border: 1.5px solid var(--border);
+  opacity: 0; transform: scale(0.85);
+  transition: opacity 0.5s, transform 0.5s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.side-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1px, transparent 1px);
+  background-size: 7px 7px;
+  opacity: 0.07;
+  pointer-events: none; z-index: 0;
+}
+.side-card.vis { opacity: 0.5; }
+.side-card:hover { opacity: 0.75 !important; }
+
+.side-photo {
+  height: 135px;
+  background: linear-gradient(135deg, #dde3f0, #c8d0e8);
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative; z-index: 1;
+}
+.side-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  filter: grayscale(60%) contrast(1.1);
+  mix-blend-mode: multiply;
+  display: block;
+}
+.side-ini {
+  font-family: 'Fraunces', serif;
+  font-size: 30px; font-style: italic; font-weight: 900;
+  color: var(--navy); opacity: 0.35;
+  position: absolute;
+}
+.side-body { padding: 10px 12px 14px; position: relative; z-index: 1; }
+.side-name {
+  font-family: 'Fraunces', serif;
+  font-size: 11.5px; font-weight: 700;
+  color: var(--ink); margin-bottom: 3px;
+  line-height: 1.3;
+}
+.side-field {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--muted);
+  letter-spacing: 0.06em;
+}
+
+/* ══════════════════════════════════════
+   CENTER CARD — THE STAR
+══════════════════════════════════════ */
+.ctr-card {
+  width: 480px; flex-shrink: 0;
+  background: var(--offwhite);
+  border: 2px solid var(--navy);
+  position: relative; overflow: hidden;
+  box-shadow: 8px 8px 0 var(--navy);
+  transition: box-shadow 0.3s;
+}
+.ctr-card:hover {
+  box-shadow: 12px 12px 0 var(--navy);
+  transform: translate(-2px, -2px);
+}
+
+/* halftone overlay on card */
+.ctr-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1.1px, transparent 1.1px);
+  background-size: 7px 7px;
+  opacity: 0.055;
+  pointer-events: none; z-index: 0;
+}
+
+/* top ink bar */
+.ctr-bar {
+  height: 6px;
+  background: var(--navy);
+  position: relative; z-index: 2;
+}
+.ctr-bar-accent {
+  position: absolute; left: 0; top: 0;
+  width: 80px; height: 100%;
+  background: var(--brick);
+}
+
+.ctr-top { display: flex; position: relative; z-index: 2; }
+
+/* Photo column */
+.ctr-photo {
+  width: 185px; flex-shrink: 0; height: 245px;
+  overflow: hidden; position: relative;
+  background: #c8d0e8;
+}
+.ctr-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block; transition: transform 0.6s ease;
+  filter: grayscale(25%) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+.ctr-card:hover .ctr-photo img { transform: scale(1.05); }
+.ctr-photo-fallback {
+  display: none; position: absolute; inset: 0;
+  align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 54px; font-style: italic; font-weight: 900;
+  color: var(--navy); opacity: 0.3;
+}
+/* halftone on photo */
+.ctr-photo::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, var(--navy) 1.3px, transparent 1.3px);
+  background-size: 6px 6px;
+  opacity: 0.18;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Info column */
+.ctr-info {
+  flex: 1; padding: 22px 18px 16px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-left: 1px solid var(--border);
+}
+
+.ctr-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  color: var(--cream); background: var(--navy);
+  padding: 4px 10px;
+  display: inline-block; margin-bottom: 12px;
+  width: fit-content;
+}
+
+.ctr-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
+  font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+  color: var(--ink); line-height: 1.05;
+  margin-bottom: 10px; min-height: 26px;
+  letter-spacing: -0.02em;
+}
+.ctr-cursor {
+  display: inline-block; width: 3px; height: 0.85em;
+  background: var(--brick);
+  margin-left: 2px; vertical-align: middle;
+  animation: blink 0.65s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.ctr-dates {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--muted);
+  margin-bottom: 8px;
+  opacity: 0; transform: translateY(7px);
+  transition: opacity 0.38s 0.1s, transform 0.38s 0.1s;
+}
+.ctr-chip {
+  display: inline-block;
+  font-family: 'DM Mono', monospace;
+  font-size: 8.5px; letter-spacing: 0.08em;
+  color: var(--navy); border: 1.5px solid var(--navy);
+  padding: 3px 9px; margin-bottom: 8px;
+  opacity: 0; transform: translateY(7px);
+  transition: opacity 0.38s 0.18s, transform 0.38s 0.18s;
+  text-transform: uppercase;
+}
+.ctr-country {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px; color: var(--brick);
+  letter-spacing: 0.06em;
+  opacity: 0; transform: translateY(7px);
+  transition: opacity 0.38s 0.26s, transform 0.38s 0.26s;
+}
+.animate-in .ctr-dates,
+.animate-in .ctr-chip,
+.animate-in .ctr-country { opacity: 1; transform: translateY(0); }
+
+/* Card bottom */
+.ctr-bot {
+  padding: 16px 22px 20px;
+  border-top: 1px solid var(--border);
+  position: relative; z-index: 2;
+}
+.ctr-tagline {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink2, #1a1a3a);
+  line-height: 1.55; margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--brick);
+  opacity: 0; transform: translateY(9px);
+  transition: opacity 0.42s 0.28s, transform 0.42s 0.28s;
+}
+.animate-in .ctr-tagline { opacity: 1; transform: translateY(0); }
+
+.ctr-actions {
+  display: flex; gap: 10px; align-items: center;
+  opacity: 0; transform: translateY(7px);
+  transition: opacity 0.38s 0.4s, transform 0.38s 0.4s;
+}
+.animate-in .ctr-actions { opacity: 1; transform: translateY(0); }
+
+.btn-read {
+  padding: 8px 20px;
+  background: var(--navy); color: var(--cream);
+  border: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer; transition: background 0.22s;
+  text-decoration: none;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-read:hover { background: var(--brick); }
+
+
+
+/* ══════════════════════════════════════
+   DOTS
+══════════════════════════════════════ */
+.dots-row {
+  display: flex; gap: 8px;
+  justify-content: center; padding: 12px 0 18px;
+  position: relative; z-index: 2;
+}
+.dot {
+  width: 6px; height: 6px;
+  background: var(--border);
+  border: 1.5px solid var(--border);
+  cursor: pointer; transition: all 0.28s;
+}
+.dot.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  transform: scale(1.3);
+}
+
+/* ══════════════════════════════════════
+   EXPANDED PANEL
+══════════════════════════════════════ */
+#panel {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.55s cubic-bezier(0.25,0.46,0.45,0.94);
+  background: var(--navy);
+  position: relative;
+}
+#panel::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1.2px, transparent 1.2px);
+  background-size: 7px 7px;
+  pointer-events: none;
+}
+#panel.open { max-height: 460px; overflow-y: auto; }
+
+.panel-inner {
+  padding: 28px 5% 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+  position: relative; z-index: 1;
+}
+
+.p-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem; letter-spacing: 0.28em;
+  color: var(--brick); text-transform: uppercase;
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.p-label::after {
+  content: '';
+  flex: 1; height: 1px;
+  background: rgba(255,255,255,0.12);
+}
+
+.p-disc {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic; font-size: 1.05rem;
+  color: var(--cream); line-height: 1.65;
+}
+.p-desc {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.88rem; line-height: 1.85;
+  color: rgba(245,240,228,0.82);
+}
+.p-awards { list-style: none; }
+.p-awards li {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  color: rgba(245,240,228,0.9);
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.5;
+}
+.p-awards li::before {
+  content: '✦'; color: var(--brick);
+  font-size: 8px; flex-shrink: 0; margin-top: 3px;
+}
+
+/* AI zone */
+
+
+
+
+
+.ai-loading {
+  display: none; gap: 6px;
+  align-items: center; padding: 8px 0;
+}
+.ai-loading.show { display: flex; }
+@keyframes bnc {
+  from { transform: translateY(0); opacity: 0.4; }
+  to   { transform: translateY(-8px); opacity: 1; }
+}
+.ai-dot {
+  width: 7px; height: 7px;
+  background: var(--brick);
+  animation: bnc 0.8s infinite alternate;
+}
+.ai-dot:nth-child(2) { background: var(--cream); animation-delay: .15s; }
+.ai-dot:nth-child(3) { background: var(--amber); animation-delay: .3s; }
+
+.ai-text {
+  font-family: 'Libre Baskerville', serif;
+  font-size: 0.88rem; line-height: 1.85;
+  color: rgba(245,240,228,0.88);
+  margin-top: 12px;
+}
+.ai-text p { margin-bottom: 8px; }
+
+/* ══════════════════════════════════════
+   SLIDE ANIMATIONS
+══════════════════════════════════════ */
+@keyframes slideInL {
+  from { opacity: 0; transform: scale(0.8) translateX(-28px); }
+  to   { opacity: 0.5; transform: scale(0.85) translateX(0); }
+}
+@keyframes slideInR {
+  from { opacity: 0; transform: scale(0.8) translateX(28px); }
+  to   { opacity: 0.5; transform: scale(0.85) translateX(0); }
+}
+@keyframes ctrPop {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 900px) {
+  .intro-left { display: none; }
+  .intro-right { padding: 3rem 2rem; }
+}
+@media (max-width: 768px) {
+  header {
+    grid-template-columns: 1fr;
+    height: auto; gap: 0.6rem;
+    padding: 0.8rem 1.2rem;
+  }
+  .hdr-logo { text-align: center; }
+  .search-wrap { max-width: 100%; }
+  .century-tabs { justify-content: center; }
+  .ctr-card { width: min(90vw, 400px); }
+  .ctr-photo { width: 135px; height: 200px; }
+  .side-card { width: 85px; }
+  .side-body { display: none; }
+  .panel-inner { grid-template-columns: 1fr; }
+  
+  #panel.open { max-height: 680px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ INTRO ══════ -->
+<div id="intro">
+  <div class="intro-left">
+    <div class="intro-left-label">Vol. I &nbsp;·&nbsp; Est. 1800</div>
+    <div class="intro-left-rule"></div>
+    <div class="intro-left-accent"></div>
+
+    <!-- DNA helix top-right -->
+    <svg style="position:absolute;top:3rem;right:2rem;opacity:0.22;animation:floatEl 14s ease-in-out infinite alternate" width="48" height="160" viewBox="0 0 48 160">
+      <path d="M8,0 Q40,20 8,40 Q-24,60 8,80 Q40,100 8,120 Q-24,140 8,160" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" fill="none"/>
+      <path d="M40,0 Q8,20 40,40 Q72,60 40,80 Q8,100 40,120 Q72,140 40,160" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" fill="none"/>
+      <line x1="8" y1="20" x2="40" y2="20" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="40" x2="40" y2="40" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="60" x2="40" y2="60" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="80" x2="40" y2="80" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="100" x2="40" y2="100" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="120" x2="40" y2="120" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+      <line x1="8" y1="140" x2="40" y2="140" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+    </svg>
+
+    <!-- constellation top-left area -->
+    <svg style="position:absolute;top:5rem;left:2rem;opacity:0.2;animation:floatEl 18s 2s ease-in-out infinite alternate" width="120" height="120" viewBox="0 0 120 120">
+      <circle cx="20" cy="15" r="2.5" fill="white"/>
+      <circle cx="75" cy="8" r="2" fill="white"/>
+      <circle cx="100" cy="50" r="3" fill="#c43a1a"/>
+      <circle cx="55" cy="70" r="2" fill="white"/>
+      <circle cx="10" cy="80" r="2.5" fill="white"/>
+      <circle cx="90" cy="100" r="2" fill="white"/>
+      <circle cx="40" cy="105" r="1.5" fill="#c43a1a"/>
+      <line x1="20" y1="15" x2="75" y2="8" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="75" y1="8" x2="100" y2="50" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="100" y1="50" x2="55" y2="70" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="55" y1="70" x2="10" y2="80" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="55" y1="70" x2="90" y2="100" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="90" y1="100" x2="40" y2="105" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+      <line x1="20" y1="15" x2="10" y2="80" stroke="rgba(255,255,255,0.2)" stroke-width="0.8"/>
+    </svg>
+
+    <!-- big faded math symbols -->
+    <div style="position:absolute;top:28%;left:50%;transform:translateX(-50%);font-family:'Fraunces',serif;font-size:clamp(5rem,10vw,8rem);font-weight:900;color:rgba(255,255,255,0.05);letter-spacing:-0.04em;user-select:none;white-space:nowrap;line-height:1">∑π∞</div>
+
+    <!-- floating small symbols -->
+    <div style="position:absolute;top:22%;left:2.5rem;font-family:'Fraunces',serif;font-size:2.2rem;color:rgba(255,255,255,0.18);animation:floatEl 11s 0.5s ease-in-out infinite alternate">∑</div>
+    <div style="position:absolute;top:38%;right:2.8rem;font-family:'Fraunces',serif;font-size:1.8rem;color:rgba(255,255,255,0.14);animation:floatEl 15s 2s ease-in-out infinite alternate">π</div>
+    <div style="position:absolute;top:55%;left:3rem;font-family:'Fraunces',serif;font-size:2.5rem;color:rgba(255,255,255,0.12);animation:floatEl 13s 1s ease-in-out infinite alternate">∞</div>
+    <div style="position:absolute;top:65%;right:3rem;font-family:'Fraunces',serif;font-size:1.6rem;color:rgba(255,255,255,0.16);animation:floatEl 9s 3s ease-in-out infinite alternate">∂</div>
+    <div style="position:absolute;bottom:22%;left:2.8rem;font-family:'Fraunces',serif;font-size:2rem;color:rgba(255,255,255,0.14);animation:floatEl 17s 1.5s ease-in-out infinite alternate">√</div>
+    <div style="position:absolute;bottom:12%;right:2.5rem;font-family:'Fraunces',serif;font-size:1.5rem;color:rgba(255,255,255,0.18);animation:floatEl 12s 4s ease-in-out infinite alternate">∫</div>
+
+    <!-- binary code drifting up -->
+    <div style="position:absolute;bottom:30%;left:2.5rem;font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(255,255,255,0.12);line-height:1.8;letter-spacing:0.1em;animation:binaryRise 16s 1s linear infinite">
+      01001 11010<br>00101 10110<br>11001 00110<br>10110 01001<br>11010 00101
+    </div>
+    <div style="position:absolute;bottom:20%;right:2rem;font-family:'DM Mono',monospace;font-size:0.55rem;color:rgba(255,255,255,0.1);line-height:1.8;letter-spacing:0.1em;animation:binaryRise 20s 5s linear infinite">
+      10011 01100<br>01101 10010<br>11000 10101
+    </div>
+
+    <!-- code snippet -->
+    <div style="position:absolute;top:45%;left:50%;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.13);white-space:nowrap;text-align:center;line-height:2;animation:floatEl 19s 3s ease-in-out infinite alternate">
+      if (woman) {<br>&nbsp;&nbsp;changeWorld();<br>}
+    </div>
+
+    <!-- atom / orbit rings bottom center -->
+    <svg style="position:absolute;bottom:4rem;left:50%;transform:translateX(-50%);opacity:0.15;animation:spinSlow 20s linear infinite" width="90" height="90" viewBox="0 0 90 90">
+      <ellipse cx="45" cy="45" rx="40" ry="14" fill="none" stroke="white" stroke-width="1.2"/>
+      <ellipse cx="45" cy="45" rx="40" ry="14" fill="none" stroke="white" stroke-width="1.2" transform="rotate(60 45 45)"/>
+      <ellipse cx="45" cy="45" rx="40" ry="14" fill="none" stroke="white" stroke-width="1.2" transform="rotate(120 45 45)"/>
+      <circle cx="45" cy="45" r="4" fill="#c43a1a"/>
+    </svg>
+
+    <!-- second DNA bottom-left -->
+    <svg style="position:absolute;bottom:8rem;left:1.5rem;opacity:0.14;animation:floatEl 16s 4s ease-in-out infinite alternate" width="36" height="110" viewBox="0 0 36 110">
+      <path d="M6,0 Q30,14 6,28 Q-18,42 6,56 Q30,70 6,84 Q-18,98 6,110" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" fill="none"/>
+      <path d="M30,0 Q6,14 30,28 Q54,42 30,56 Q6,70 30,84 Q54,98 30,110" stroke="rgba(255,255,255,0.9)" stroke-width="1.2" fill="none"/>
+      <line x1="6" y1="14" x2="30" y2="14" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="28" x2="30" y2="28" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="42" x2="30" y2="42" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="56" x2="30" y2="56" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="70" x2="30" y2="70" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="84" x2="30" y2="84" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+      <line x1="6" y1="98" x2="30" y2="98" stroke="rgba(255,255,255,0.5)" stroke-width="0.8"/>
+    </svg>
+
+    <!-- year numbers scattered -->
+    <div style="position:absolute;top:18%;right:2.5rem;font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.18);letter-spacing:0.15em;animation:floatEl 13s ease-in-out infinite alternate">1843</div>
+    <div style="position:absolute;top:32%;left:2.5rem;font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.14);letter-spacing:0.15em;animation:floatEl 10s 2s ease-in-out infinite alternate">1903</div>
+    <div style="position:absolute;top:72%;left:3rem;font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.18);letter-spacing:0.15em;animation:floatEl 14s 1s ease-in-out infinite alternate">1962</div>
+    <div style="position:absolute;top:80%;right:2.5rem;font-family:'DM Mono',monospace;font-size:0.6rem;color:rgba(255,255,255,0.14);letter-spacing:0.15em;animation:floatEl 11s 3s ease-in-out infinite alternate">2012</div>
+
+  </div>
+
+  <div class="intro-right">
+    <!-- decorative vertical line -->
+    <div class="intro-deco-line" style="top:0;bottom:0;left:2.5rem;transform-origin:top"></div>
+
+    <p class="intro-eyebrow">✦ &nbsp; A Journey Through Time &nbsp; ✦</p>
+
+    <h1 class="intro-title">
+      Time Travel,
+      <span class="t-italic">but make it</span>
+      <span class="t-brick">Women in STEM</span>
+    </h1>
+
+    <p class="intro-subtitle">
+      30+ women. 3 centuries. Every continent.<br>
+      The discoveries that shaped your world — and the women history almost forgot.
+    </p>
+
+    <button class="enter-btn" onclick="enterSite()">Enter the archive</button>
+  </div>
+</div>
+
+<!-- ══════ MAIN ══════ -->
+<div id="main">
+
+  <header class="halftone-bg">
+    <div class="hdr-logo" onclick="goHome()" style="cursor:pointer">Women <span>in STEM</span></div>
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="Search a name..." oninput="handleSearch(this.value)">
+      <div class="search-tip" id="search-tip">Not here yet — but her story matters.</div>
+    </div>
+    <div class="century-tabs">
+      <button class="tab-btn" onclick="switchCentury('1800s')">1800s</button>
+      <button class="tab-btn" onclick="switchCentury('1900s')">1900s</button>
+      <button class="tab-btn" onclick="switchCentury('2000s')">2000s</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div class="era-bg" id="era-bg">1800s</div>
+    <div class="carousel-wrap">
+      <button class="arr-btn left" onclick="navigate(-1)">‹</button>
+      <div class="carousel-track" id="carousel-track"></div>
+      <button class="arr-btn right" onclick="navigate(1)">›</button>
+    </div>
+    <div class="dots-row" id="dots"></div>
+  </section>
+
+  <div id="panel">
+    <div class="panel-inner">
+      <div>
+        <div class="p-label">Discovery</div>
+        <div class="p-disc" id="p-disc"></div>
+        <br>
+        <div class="p-label">Her Story</div>
+        <div class="p-desc" id="p-desc"></div>
+      </div>
+      <div>
+        <div class="p-label" id="p-awards-label" style="display:none">Awards</div>
+        <ul class="p-awards" id="p-awards"></ul>
+      </div>
+    </div>
+</div><!-- /main -->
+
+<script>
+const WIKI = {
+  "Ada Lovelace":"https://en.wikipedia.org/wiki/Ada_Lovelace",
+  "Marie Curie":"https://en.wikipedia.org/wiki/Marie_Curie",
+  "Florence Nightingale":"https://en.wikipedia.org/wiki/Florence_Nightingale",
+  "Emmy Noether":"https://en.wikipedia.org/wiki/Emmy_Noether",
+  "Mary Anning":"https://en.wikipedia.org/wiki/Mary_Anning",
+  "Sofia Kovalevskaya":"https://en.wikipedia.org/wiki/Sofia_Kovalevskaya",
+  "Nettie Stevens":"https://en.wikipedia.org/wiki/Nettie_Stevens",
+  "Annie Jump Cannon":"https://en.wikipedia.org/wiki/Annie_Jump_Cannon",
+  "Hertha Ayrton":"https://en.wikipedia.org/wiki/Hertha_Ayrton",
+  "Lise Meitner":"https://en.wikipedia.org/wiki/Lise_Meitner",
+  "Katherine Johnson":"https://en.wikipedia.org/wiki/Katherine_Johnson",
+  "Grace Hopper":"https://en.wikipedia.org/wiki/Grace_Hopper",
+  "Rosalind Franklin":"https://en.wikipedia.org/wiki/Rosalind_Franklin",
+  "Chien-Shiung Wu":"https://en.wikipedia.org/wiki/Chien-Shiung_Wu",
+  "Hedy Lamarr":"https://en.wikipedia.org/wiki/Hedy_Lamarr",
+  "Dorothy Vaughan":"https://en.wikipedia.org/wiki/Dorothy_Vaughan",
+  "Wangari Maathai":"https://en.wikipedia.org/wiki/Wangari_Maathai",
+  "Tu Youyou":"https://en.wikipedia.org/wiki/Tu_Youyou",
+  "Maryam Mirzakhani":"https://en.wikipedia.org/wiki/Maryam_Mirzakhani",
+  "Tebello Nyokong":"https://en.wikipedia.org/wiki/Tebello_Nyokong",
+  "Esther Ocloo":"https://en.wikipedia.org/wiki/Esther_Ocloo",
+  "Fatoumata Kebe":"https://en.wikipedia.org/wiki/Fatoumata_Keb%C3%A9",
+  "Jennifer Doudna":"https://en.wikipedia.org/wiki/Jennifer_Doudna",
+  "Timnit Gebru":"https://en.wikipedia.org/wiki/Timnit_Gebru",
+  "Kizzmekia Corbett":"https://en.wikipedia.org/wiki/Kizzmekia_Corbett",
+  "Gladys West":"https://en.wikipedia.org/wiki/Gladys_West",
+  "Maggie Aderin-Pocock":"https://en.wikipedia.org/wiki/Maggie_Aderin-Pocock",
+  "Sara Seager":"https://en.wikipedia.org/wiki/Sara_Seager",
+  "Quarraisha Abdool Karim":"https://en.wikipedia.org/wiki/Quarraisha_Abdool_Karim",
+  "Hayat Sindi":"https://en.wikipedia.org/wiki/Hayat_Sindi",
+  "Gitanjali Rao":"https://en.wikipedia.org/wiki/Gitanjali_Rao",
+  "Fran\u00e7oise Barr\u00e9-Sinoussi":"https://en.wikipedia.org/wiki/Fran%C3%A7oise_Barr%C3%A9-Sinoussi"
+};
+
+const WOMEN = {
+  "1800s":[
+    {name:"Mary Anning",initials:"MA",years:"1799–1847",country:"England",field:"Paleontology",keyYear:"1811",photo:"maryAnning.jpeg",tagline:"Discovered the first complete ichthyosaur skeleton, the first plesiosaur, and the first pterodactyl found in Britain, providing critical evidence for the emerging science of paleontology.",discovery:"Discovered the first complete ichthyosaur and plesiosaur skeletons",description:"Mary Anning grew up poor and spent her life combing fossil-rich cliffs at great personal risk. At twelve she uncovered a complete ichthyosaur — a creature no one had ever named. She also found the first plesiosaur and pterodactyl. Despite extraordinary contributions, she was barred from the Geological Society because she was a woman and working class. The wealthy men who bought her fossils rarely credited her.",awards:["Honorary member of the Geological Society of London","Mary Anning Museum opened in her honor"]},
+    {name:"Ada Lovelace",initials:"AL",years:"1815–1852",country:"England",field:"Computing",keyYear:"1843",photo:"adaLovelace.jpeg",tagline:"Wrote the first algorithm intended for a mechanical computer, describing how it could execute sequences, loops, and conditional operations.",discovery:"First algorithm for a mechanical computer, describing loops and conditional logic",description:"Ada Lovelace was the only legitimate daughter of poet Lord Byron, raised by her mathematician mother. At seventeen she met Charles Babbage and became captivated by his Analytical Engine. Her 1843 notes were three times longer than the original article — describing loops, subroutines, and conditional logic that form the foundations of all programming. She also imagined machines composing music, anticipating artificial intelligence by over a century. She died at thirty-six, her work forgotten for nearly a hundred years.",awards:["Ada programming language named in her honor, 1980","Fellow of the Royal Astronomical Society (honorary)"]},
+    {name:"Florence Nightingale",initials:"FN",years:"1820–1910",country:"England",field:"Statistics & Medicine",keyYear:"1858",photo:"florenceNightingale.jpeg",tagline:"Applied statistical analysis to Crimean War mortality data, invented the polar area diagram, and used evidence to drive sanitation reform that reduced hospital death rates from 42% to 2%.",discovery:"Invented the polar area diagram — pioneering statistical visualisation in medicine",description:"Florence Nightingale was one of the most skilled statisticians of the Victorian era. During the Crimean War she discovered more soldiers were dying from preventable disease than from battle wounds. She invented a circular statistical chart to convince politicians that sanitation was the real killer — reducing death rates from 42% to 2%. She spent the rest of her life as a pioneering health reformer and the first female Fellow of the Royal Statistical Society.",awards:["Royal Red Cross, 1883","Order of Merit, 1907 — first woman to receive it","Fellow of the Royal Statistical Society"]},
+    {name:"Sofia Kovalevskaya",initials:"SK",years:"1850–1891",country:"Russia",field:"Mathematics",keyYear:"1888",photo:"sofiaKovalevskaya.jpeg",tagline:"Became the first female full professor of mathematics in Northern Europe and won the Prix Bordin from the French Academy of Sciences for solving the rotation problem of a rigid body.",discovery:"Proved the Cauchy–Kovalevskaya theorem; solved the rigid body rotation problem",description:"Sofia Kovalevskaya learned trigonometry from lecture notes pasted on her nursery wall. Because Russian universities barred women she entered a fictitious marriage to travel abroad. German universities also excluded her, so she arranged private tutoring from Karl Weierstrass, who was astonished. She became the first female full professor of mathematics in Northern Europe and won the Prix Bordin from the French Academy of Sciences on a problem that had stumped mathematicians for a century.",awards:["Prix Bordin, French Academy of Sciences, 1888","First female full professor of mathematics in Northern Europe"]},
+    {name:"Hertha Ayrton",initials:"HA",years:"1854–1923",country:"England",field:"Engineering & Physics",keyYear:"1899",photo:"herthaAyrton.jpeg",tagline:"Identified the physical conditions governing the electric arc and developed solutions that stabilised arc lamp technology, and invented the Ayrton fan device used to clear poison gas from WWI trenches.",discovery:"Solved the physics of the electric arc; invented the Ayrton fan used in WWI trenches",description:"Hertha Ayrton grew up poor, renamed herself after a poem, and studied at Girton College with a scholarship from George Eliot. She became the world's expert on the electric arc — the phenomenon at the heart of arc lamps lighting city streets. She was elected the first female member of the Institution of Electrical Engineers. During WWI she invented a fan to dispel poison gas from trenches; the British Army ordered 104,000.",awards:["Hughes Medal, Royal Society, 1906 — first woman","First female member of the Institution of Electrical Engineers"]},
+    {name:"Annie Jump Cannon",initials:"AJ",years:"1863–1941",country:"USA",field:"Astronomy",keyYear:"1901",photo:"annieJumpCannon.jpeg",tagline:"Classified over 350,000 stellar spectra and developed the OBAFGKM stellar classification system based on surface temperature, adopted as the international standard in 1910 and still in use today.",discovery:"Created the OBAFGKM stellar classification system used by every astronomer today",description:"Annie Jump Cannon joined Harvard Observatory as one of the 'computers' — women hired for lower wages than men. Working at three stars per minute, she personally classified more stars than any astronomer before or since. Her OBAFGKM system, organised by surface temperature, was adopted as the international standard in 1910 and is still taught to every astronomy student. She was the first woman to receive an honorary doctorate from Oxford.",awards:["Henry Draper Medal, National Academy of Sciences, 1931","First woman to receive honorary doctorate from Oxford"]},
+    {name:"Marie Curie",initials:"MC",years:"1867–1934",country:"Poland / France",field:"Physics & Chemistry",keyYear:"1903",photo:"marieCurie.jpeg",tagline:"The first person to win Nobel Prizes in two different sciences — Physics in 1903 and Chemistry in 1911 — and the first woman to win a Nobel Prize.",discovery:"Discovered polonium and radium; coined the term radioactivity",description:"Marie Curie grew up in Warsaw under Russian occupation and moved to Paris, graduating top of her physics class. Working in a leaking shed, she and Pierre processed tonnes of pitchblende by hand to isolate new elements. She became the first person to win two Nobel Prizes in two different sciences and the first female professor at the Sorbonne. She died of aplastic anaemia from decades of radiation exposure from the very substances she discovered.",awards:["Nobel Prize in Physics, 1903","Nobel Prize in Chemistry, 1911","First female professor at the Sorbonne"]},
+    {name:"Nettie Stevens",initials:"NS",years:"1861–1912",country:"USA",field:"Genetics",keyYear:"1905",photo:"nettieStevens.jpeg",tagline:"Through microscopic study of mealworm chromosomes, demonstrated that sex is determined by chromosomes — a foundational discovery in genetics and heredity.",discovery:"Discovered that biological sex is determined by X and Y chromosomes",description:"Nettie Stevens worked as a teacher and librarian for years to save money for college, enrolling at thirty-five. Her doctoral research revealed the Y chromosome — proving biological sex is chromosomally determined. Her interpretation was clearer than her male colleague's simultaneous work, yet she was never offered a major research position. She died at fifty-one, months before a planned professorship was to begin.",awards:["Carnegie Institution research grant, 1904"]},
+    {name:"Emmy Noether",initials:"EN",years:"1882–1935",country:"Germany",field:"Mathematics",keyYear:"1915",photo:"emmyNoether.jpeg",tagline:"Proved Noether's theorem, which Albert Einstein described as the most significant creative mathematical genius yet produced, and revolutionised abstract algebra through her theory of rings and ideals.",discovery:"Proved Noether's theorem — every symmetry in physics corresponds to a conservation law",description:"Emmy Noether was barred from lecturing at Göttingen University because of her sex, so she began lecturing under a colleague's name. In 1915 she proved what Einstein called the most beautiful theorem in mathematical physics — connecting symmetry to conservation laws, the backbone of all modern particle physics. She also revolutionised abstract algebra. When the Nazis dismissed her, she emigrated to Bryn Mawr, where she died two years later.",awards:["Ackermann-Teubner Memorial Prize, 1932","Named a transformative mathematician of the 20th century by Einstein"]},
+    {name:"Lise Meitner",initials:"LM",years:"1878–1968",country:"Austria / Sweden",field:"Nuclear Physics",keyYear:"1939",photo:"liseMeitner.jpeg",tagline:"Co-discovered nuclear fission alongside Otto Hahn and Fritz Strassmann, and with her nephew Otto Robert Frisch provided the first theoretical explanation of how atomic nuclei split and release energy.",discovery:"Co-discovered nuclear fission and provided its first theoretical explanation",description:"Lise Meitner worked for three decades alongside Otto Hahn, entering the lab through a separate entrance because women weren't permitted in the main building. When the Nazis rose to power she fled at sixty with a small handbag. In Swedish exile she and nephew Otto Frisch worked out that uranium nuclei were splitting and releasing enormous energy — coining the term fission. Hahn alone received the 1944 Nobel Prize, widely considered one of science's greatest injustices.",awards:["Max Planck Medal, 1949","Enrico Fermi Award, 1966","Element 109 named Meitnerium in her honor"]}
+  ],
+  "1900s":[
+    {name:"Hedy Lamarr",initials:"HL",years:"1914–2000",country:"Austria / USA",field:"Engineering",keyYear:"1942",photo:"hedyLamarr.jpeg",tagline:"Co-invented a frequency-hopping spread spectrum communication system with composer George Antheil, patenting a method of rapidly switching radio frequencies to prevent jamming — a principle that underpins WiFi, GPS, and Bluetooth technology.",discovery:"Co-invented frequency-hopping spread spectrum — the foundation of WiFi, GPS, and Bluetooth",description:"Hedy Lamarr was one of Hollywood's most famous actresses while devoting her evenings to invention. Having absorbed weapons technology knowledge from a first marriage to an arms dealer, she devised frequency-hopping — signals jumping rapidly between frequencies in a pattern only sender and receiver knew. They patented it in 1942. The Navy ignored it. Decades later the same principle became the foundation of WiFi, GPS, and Bluetooth.",awards:["Electronic Frontier Foundation Pioneer Award, 1997","National Inventors Hall of Fame, 2014"]},
+    {name:"Esther Ocloo",initials:"EO",years:"1919–2002",country:"Ghana",field:"Food Science",keyYear:"1942",photo:"estherOcloo.jpeg",tagline:"Pioneered commercial food preservation in West Africa, building Nkulenu Industries into Ghana's leading food processing company, and co-founded Women's World Banking in 1975 to provide microfinance and banking access to women entrepreneurs in the developing world.",discovery:"Pioneered food preservation in West Africa; co-founded Women's World Banking",description:"Esther Ocloo received a scholarship to study home economics and began a business with just ten shillings. She built Nkulenu Industries into Ghana's leading food processing company and spent decades teaching rural women preservation techniques. In 1975 she co-founded Women's World Banking, an international microfinance network that has since provided capital to hundreds of thousands of women entrepreneurs across the developing world.",awards:["Africa Prize for Leadership for Sustainable End to Hunger, 1990","Ghana National Honour Award"]},
+    {name:"Dorothy Vaughan",initials:"DV",years:"1910–2008",country:"USA",field:"Computing / NASA",keyYear:"1949",photo:"dorothyVaughan.jpeg",tagline:"Became the first Black supervisor at NASA's predecessor NACA in 1949, and when electronic computers replaced human computers she taught herself and her entire team FORTRAN programming so they could transition into the new computing division.",discovery:"First Black NASA supervisor; self-taught FORTRAN to future-proof her entire team",description:"Dorothy Vaughan spent fourteen years as a mathematics teacher before joining NACA in 1943, assigned to the segregated West Area Computers unit. In 1949 she became the first Black supervisor at NACA. When NASA began replacing human computers with electronic machines, she obtained a FORTRAN manual, taught herself the language, and taught it to every member of her team — transforming them into NASA's first electronic programmers.",awards:["Congressional Gold Medal, 2019","NASA Langley Research Center building named in her honor"]},
+    {name:"Grace Hopper",initials:"GH",years:"1906–1992",country:"USA",field:"Computing",keyYear:"1952",photo:"graceHopper.jpeg",tagline:"Developed the first compiler — a program that translates human-readable code into machine language — and led the team that developed COBOL, one of the first widely used business programming languages.",discovery:"Invented the first compiler, making programming accessible without knowing binary",description:"Grace Hopper earned a Yale mathematics doctorate and joined the Navy in WWII, learning to program the Mark I computer from scratch. She invented the first compiler in 1952 when colleagues said it was impossible. She led development of COBOL, still running much of the world's banking software. She served in the Navy until seventy-nine, retiring as a Rear Admiral. A moth found in a computer relay gave us the word 'debugging.'",awards:["National Medal of Technology, 1991 — first solo woman","Presidential Medal of Freedom, 2016 (posthumous)","USS Hopper destroyer named in her honor"]},
+    {name:"Rosalind Franklin",initials:"RF",years:"1920–1958",country:"England",field:"Biophysics",keyYear:"1952",photo:"rosalindFranklin.jpeg",tagline:"Produced Photo 51, the X-ray diffraction image that revealed the double-helical structure of DNA, using crystallographic techniques she had developed and refined to an exceptional degree of precision.",discovery:"X-ray image Photo 51 revealed the double helix structure of DNA",description:"Rosalind Franklin produced Photo 51 — the clearest image of DNA ever taken, immediately revealing it was a two-stranded helix. Her colleague showed it to Watson without her knowledge. Watson and Crick used its measurements to build their celebrated double helix model. Franklin's name appeared only in a supporting paper. She died of ovarian cancer at thirty-seven. Watson, Crick, and Wilkins received the Nobel Prize in 1962.",awards:["Rosalind Franklin University named in her honor","Work posthumously recognised as foundational to the DNA discovery"]},
+    {name:"Chien-Shiung Wu",initials:"CW",years:"1912–1997",country:"China / USA",field:"Physics",keyYear:"1956",photo:"chienShungWu.jpeg",tagline:"Designed and executed the experiment that disproved the law of conservation of parity in weak nuclear interactions, overturning a foundational assumption of particle physics and confirming a theoretical prediction by Lee and Yang.",discovery:"Designed the experiment disproving conservation of parity in weak nuclear interactions",description:"Chien-Shiung Wu's father founded a school specifically so she could receive an education. She earned her doctorate at Berkeley and became the foremost experimental nuclear physicist of her generation. When two theorists predicted parity might be violated, they came to Wu to design the test. Her experiment gave an unambiguous result. Lee and Yang won the 1957 Nobel Prize for the theoretical prediction; Wu received nothing.",awards:["Wolf Prize in Physics, 1978","National Medal of Science, 1975","First woman president of the American Physical Society"]},
+    {name:"Katherine Johnson",initials:"KJ",years:"1918–2020",country:"USA",field:"Mathematics",keyYear:"1962",photo:"katherineJohnson.jpeg",tagline:"Calculated the orbital trajectories for Alan Shepard's first American spaceflight in 1961 and for John Glenn's orbital mission in 1962, and contributed calculations essential to the Apollo 11 Moon landing.",discovery:"Calculated orbital trajectories for Alan Shepard's flight and the Apollo 11 Moon landing",description:"Katherine Johnson graduated summa cum laude at eighteen and joined NASA's predecessor in 1953, assigned to a segregated unit of Black women mathematicians. She was so capable she was integrated into all-white, all-male task forces. John Glenn famously refused to fly his orbital mission unless she personally verified the computer's calculations. She co-authored twenty-six scientific papers. President Obama awarded her the Presidential Medal of Freedom in 2015. She lived to 101.",awards:["Presidential Medal of Freedom, 2015","Congressional Gold Medal, 2019","NASA Langley Research Center building named in her honor"]},
+    {name:"Tu Youyou",initials:"TY",years:"1930–present",country:"China",field:"Medicine",keyYear:"1972",photo:"tuYouyou.jpeg",tagline:"Discovered artemisinin, the active compound in sweet wormwood, by screening over 2,000 traditional Chinese herbal remedies, developing the low-temperature extraction method that made isolation possible. Artemisinin is now the WHO's recommended first-line treatment for malaria.",discovery:"Discovered artemisinin — the world's most effective anti-malarial drug",description:"Tu Youyou trained in both Western medicine and traditional Chinese pharmacology. She screened over 2,000 herbal recipes and found a fourth-century reference to sweet wormwood. Using a low-temperature extraction where others had failed with heat, she isolated artemisinin. WHO now recommends it as the first-line malaria treatment, reducing global death rates over 50% and saving an estimated million lives annually. She won the Nobel Prize at eighty-five.",awards:["Nobel Prize in Physiology or Medicine, 2015","Lasker Award, 2011"]},
+    {name:"Wangari Maathai",initials:"WM",years:"1940–2011",country:"Kenya",field:"Environmental Science",keyYear:"1977",photo:"wangariMaathai.jpeg",tagline:"Founded the Green Belt Movement in 1977, which mobilised tens of thousands of rural Kenyan women to plant over 51 million trees, linking environmental conservation directly to democracy, women's rights, and sustainable development.",discovery:"Founded the Green Belt Movement; planted over 51 million trees across Africa",description:"Wangari Maathai was the first woman in East and Central Africa to earn a doctorate. She founded the Green Belt Movement, paying women small stipends for every tree planted. What began as conservation became a democracy movement. She was arrested and beaten multiple times by President Moi's government. She persisted. Her movement spread to thirty countries. In 2004 she became the first African woman to win the Nobel Peace Prize.",awards:["Nobel Peace Prize, 2004","Légion d'honneur, France","Presidential Medal of Freedom, USA"]},
+    {name:"Tebello Nyokong",initials:"TN",years:"1951–present",country:"Lesotho / South Africa",field:"Chemistry",keyYear:"1992",photo:"tebelloNyokong.jpeg",tagline:"Pioneered the use of phthalocyanine compounds in photodynamic therapy for cancer, developing light-activated molecules that selectively destroy tumour cells, and published over 700 scientific papers advancing nano-chemistry and cancer treatment research.",discovery:"Pioneered photodynamic cancer therapy using phthalocyanine compounds",description:"Tebello Nyokong grew up in rural Lesotho herding cattle with very limited access to education. Through extraordinary determination she earned a chemistry doctorate in Canada and built a research career at Rhodes University. Her work on phthalocyanines — molecules that destroy tumours when exposed to light — has opened new treatment pathways for cancers where surgery is difficult. She has published over 700 papers and mentors the next generation of African scientists.",awards:["L'Oréal-UNESCO Award for Women in Science, 2009","Order of Mapungubwe (Silver), South Africa"]},
+    {name:"Maryam Mirzakhani",initials:"MM",years:"1977–2017",country:"Iran",field:"Mathematics",keyYear:"2014",photo:"maryamMirzakhani.jpeg",tagline:"Proved groundbreaking theorems on the dynamics and geometry of Riemann surfaces and their moduli spaces, work that connected hyperbolic geometry, topology, and dynamical systems in ways previously considered out of reach.",discovery:"First woman to win the Fields Medal for groundbreaking work in hyperbolic geometry",description:"Maryam Mirzakhani dreamed of becoming a writer but a brilliant teacher redirected her gifts. She scored a perfect 42/42 at the International Mathematical Olympiad. Her Harvard doctoral thesis alone contained enough results for three landmark papers. In 2014 she became the first woman in the Fields Medal's eighty-year history to receive it — and the first Iranian. She died of breast cancer at forty.",awards:["Fields Medal, 2014 — first and only woman","Blumenthal Award, 2009","Satter Prize, 2013"]},
+    {name:"Fatoumata Kebe",initials:"FK",years:"1990–present",country:"Senegal",field:"Astrophysics",keyYear:"2015",photo:"fatoumatakebe.jpeg",tagline:"Conducts research on orbital space debris — tracking defunct satellites and rocket fragments that threaten active space missions — and founded Ephemeris to bring astronomy education and stargazing equipment to communities across Francophone Africa.",discovery:"Leading astrophysicist on space debris; science communicator across Francophone Africa",description:"Fatoumata Kebe studied astrophysics at the Paris Observatory and specialised in space debris — tracking defunct satellites and rocket fragments that threaten all future space missions. She co-founded Ephemeris, bringing telescopes and science events to communities across Francophone Africa. Her 2021 children's book celebrates curiosity and the right of African children to see themselves as future scientists.",awards:["Named one of Africa's leading young scientists","TEDx speaker on African space science"]}
+  ],
+  "2000s":[
+    {name:"Gladys West",initials:"GW",years:"1930–present",country:"USA",field:"Mathematics",keyYear:"1975",photo:"gladysWest.jpeg",tagline:"Developed the mathematical models for an accurate geodetic representation of Earth's shape — accounting for gravitational variation, tidal forces, and polar flattening — that serves as the foundational framework enabling GPS satellite navigation to be accurate within metres.",discovery:"Mathematical modeling of Earth's shape — the geodetic foundation of GPS technology",description:"Gladys West grew up in rural Virginia and used academic excellence to escape field labor. She joined the Naval Proving Ground in 1956 as one of only four Black employees. For decades she worked in near-total obscurity computing the precise shape of Earth — accounting for gravitational variations and ocean tides. This geoid model is the framework that makes GPS accurate to within metres. She was inducted into the Hall of Fame at eighty-seven.",awards:["Air Force Space and Missile Pioneers Hall of Fame, 2018","Virginia Senate Resolution honoring her contributions"]},
+    {name:"Fran\u00e7oise Barr\u00e9-Sinoussi",initials:"FB",years:"1947–present",country:"France",field:"Virology",keyYear:"1983",photo:"francoisBarreSinoussi.jpeg",tagline:"Co-isolated the human immunodeficiency virus from lymph node tissue in 1983, identifying the retroviral cause of AIDS and enabling the development of diagnostic blood tests and the antiretroviral therapies that have extended millions of lives.",discovery:"Co-discovered the HIV virus, enabling all subsequent AIDS diagnostics and treatment",description:"Françoise Barré-Sinoussi joined the Institut Pasteur and worked in Luc Montagnier's laboratory during the terrifying early days of AIDS. In 1983 she isolated the retrovirus that proved to be the cause of AIDS. The discovery enabled the development of diagnostic tests and the antiretroviral therapies that have extended millions of lives worldwide. She shared the 2008 Nobel Prize in Physiology or Medicine.",awards:["Nobel Prize in Physiology or Medicine, 2008","Légion d'honneur (Grand Officer)","Elisabeth Glaser Scientist Award"]},
+    {name:"Maggie Aderin-Pocock",initials:"MA",years:"1968–present",country:"UK / Nigeria",field:"Space Science",keyYear:"2004",photo:"maggieAderinPocock.jpeg",tagline:"Built hand-held field spectrometers for land mine detection used in conflict zones, contributed to optical instrument design for the Gemini telescope in Chile, and has presented BBC's longest-running science programme The Sky at Night since 2014.",discovery:"Built instruments for the Gemini telescope; UK's leading space science communicator",description:"Maggie Aderin-Pocock grew up in London to Nigerian parents, attended thirteen schools, and struggled with dyslexia. She fell in love with astronomy at nine watching Star Trek and went on to earn a physics degree and mechanical engineering doctorate from Imperial College. She built spectrometers for land mine detection and contributed to optical instruments aboard the Gemini telescope. Since 2014 she has presented BBC's 'The Sky at Night.'",awards:["MBE for services to science education, 2014","UK National Space Centre Fellow"]},
+    {name:"Sara Seager",initials:"SS",years:"1971–present",country:"Canada",field:"Astrophysics",keyYear:"2007",photo:"saraSeager.jpeg",tagline:"Developed foundational theoretical models for detecting and characterising the atmospheres of exoplanets using transmission spectroscopy, enabling astronomers to analyse the chemical composition of planetary atmospheres around stars beyond our solar system.",discovery:"Pioneered the study of exoplanet atmospheres; developed methods to detect biosignatures",description:"Sara Seager fell in love with the night sky during a camping trip at ten and committed her career to understanding the atmospheres of planets orbiting other stars when it was considered too speculative. She developed foundational theoretical models for how molecules in exoplanet atmospheres absorb light, enabling interpretation of data from Hubble and the James Webb Space Telescope.",awards:["MacArthur Fellowship (Genius Grant), 2013","National Academy of Sciences member","TIME's 25 Most Influential People in Space"]},
+    {name:"Quarraisha Abdool Karim",initials:"QA",years:"1960–present",country:"South Africa",field:"Epidemiology",keyYear:"2010",photo:"quarraishaAbdoolKarim.jpeg",tagline:"Led the CAPRISA 004 clinical trial, which demonstrated that a tenofovir-based vaginal microbicide gel reduced HIV acquisition in women by 39% — the first proven biomedical prevention method that women could use independently.",discovery:"Led the CAPRISA 004 trial — first proven woman-controlled HIV prevention method",description:"Quarraisha Abdool Karim came of age during apartheid and devoted her career to the social determinants of HIV. Her CAPRISA 004 trial proved that a vaginal tenofovir gel significantly reduced HIV acquisition in women, giving them a prevention method requiring no partner cooperation. She holds joint appointments at Columbia University and the University of KwaZulu-Natal.",awards:["L'Oréal-UNESCO Award for Women in Science, 2016","Fellow of the Royal Society, 2020"]},
+    {name:"Jennifer Doudna",initials:"JD",years:"1964–present",country:"USA",field:"Biochemistry",keyYear:"2012",photo:"jenniferDoudna.jpeg",tagline:"Co-developed CRISPR-Cas9, a molecular tool that can precisely edit any gene in any living organism by directing a protein called Cas9 to a specific DNA sequence using a programmable guide RNA.",discovery:"Co-invented CRISPR-Cas9 — the most precise gene editing tool in history",description:"Jennifer Doudna built her career studying RNA at UC Berkeley. In 2012, with Emmanuelle Charpentier, she demonstrated that a bacterial immune system could be repurposed to edit any gene in any organism with unprecedented precision. CRISPR therapies are now in clinical trials for sickle cell disease, cancer, and HIV. She and Charpentier won the 2020 Nobel Prize in Chemistry — the first Nobel Prize awarded to two women without a male co-recipient.",awards:["Nobel Prize in Chemistry, 2020","Breakthrough Prize in Life Sciences, 2014","National Medal of Science, 2022"]},
+    {name:"Hayat Sindi",initials:"HS",years:"1967–present",country:"Saudi Arabia",field:"Biotechnology",keyYear:"2012",photo:"hayatSindi.jpeg",tagline:"Co-invented paper-based microfluidic diagnostic devices — postage-stamp-sized chips that use capillary action to test for multiple diseases without electricity, refrigeration, or laboratory infrastructure, at a cost of fractions of a cent per test.",discovery:"Co-invented low-cost paper diagnostic chips for disease testing in resource-poor settings",description:"Hayat Sindi announced as a teenager that she intended to pursue science in England — remarkable for a Saudi woman of her generation. She taught herself English in a year, earned a Cambridge doctorate in biotechnology, and co-founded Diagnostics for All at Harvard — developing paper-based tests that diagnose multiple diseases without electricity, costing fractions of a cent per test.",awards:["UNESCO Goodwill Ambassador for Sciences, 2012","National Geographic Emerging Explorer"]},
+    {name:"Gitanjali Rao",initials:"GR",years:"2005–present",country:"USA / India",field:"Innovation",keyYear:"2017",photo:"gitanjaliRao.jpeg",tagline:"Invented Tethys at age eleven — a carbon nanotube-based sensor device that detects lead contamination in drinking water more rapidly and affordably than existing methods — and has since developed tools for opioid detection and cyberbullying identification.",discovery:"Invented Tethys — a carbon nanotube device detecting lead in drinking water, at age eleven",description:"Gitanjali Rao was born in Colorado to Indian immigrant parents and at eleven, inspired by the Flint water crisis, taught herself carbon nanotube technology from MIT research papers and built Tethys — a portable device detecting lead in drinking water faster and cheaper than existing kits. TIME named her first-ever Kid of the Year in 2020. She now mentors thousands of young scientists worldwide.",awards:["TIME Kid of the Year, 2020","3M Young Scientist Challenge winner, 2017","EPA Presidential Environmental Youth Award"]},
+    {name:"Timnit Gebru",initials:"TG",years:"1983–present",country:"Ethiopia / USA",field:"AI Ethics",keyYear:"2018",photo:"timnItGebru.jpeg",tagline:"Led the Gender Shades study, which systematically audited commercial facial recognition systems and demonstrated error rates for darker-skinned women up to 34 percentage points higher than for lighter-skinned men, prompting major AI bias reform.",discovery:"Exposed racial and gender bias in commercial facial recognition AI systems",description:"Timnit Gebru was born in Addis Ababa and emigrated to the US after her sister died in the civil war. Her 2018 Gender Shades study found AI error rates for dark-skinned women up to 34 percentage points higher than for light-skinned men. Google dismissed her after she raised concerns about large language models. She founded DAIR to conduct AI research independent of corporate interests.",awards:["MIT Technology Review Innovators Under 35, 2017","TIME100 Most Influential in AI, 2023","Founder, Distributed AI Research Institute (DAIR)"]},
+    {name:"Kizzmekia Corbett",initials:"KC",years:"1986–present",country:"USA",field:"Immunology",keyYear:"2020",photo:"kizzmekiaCorbett.jpeg",tagline:"Led the design of the mRNA immunogen used in the Moderna COVID-19 vaccine, drawing on years of prior research into coronavirus spike proteins to develop and test a vaccine authorized with over 94% efficacy in under one year.",discovery:"Lead scientist for the Moderna COVID-19 mRNA vaccine design",description:"Kizzmekia Corbett joined the NIH Vaccine Research Center and became a leading expert in coronavirus vaccines before COVID-19 existed. When SARS-CoV-2 was identified in January 2020, her team was already prepared. Working with Moderna they designed an mRNA immunogen that became one of the most effective vaccines ever produced — authorized in under a year with over 94% efficacy. She joined the Harvard faculty in 2021.",awards:["Time 100 Next, 2021","NIH Director's Award","Harvard faculty appointment, 2021"]}
+  ]
+};
+
+let century="1800s", idx=0, panelOpen=false, currentWoman=null, searchTimer=null;
+function getList(){ return WOMEN[century]; }
+
+function goHome(){
+  // hide main, show intro again with fresh animation
+  const intro = document.getElementById('intro');
+  const main = document.getElementById('main');
+  intro.classList.remove('hidden');
+  main.classList.remove('visible');
+  main.style.opacity = '0';
+  main.style.pointerEvents = 'none';
+  // reset intro animation by re-triggering
+  intro.style.opacity = '1';
+  intro.style.pointerEvents = 'all';
+}
+
+function enterSite(){
+  document.getElementById('intro').classList.add('hidden');
+  const m=document.getElementById('main');
+  m.classList.add('visible');
+  setTimeout(()=>render(false),100);
+}
+
+function render(animate){
+  // sync globalIdx
+  const w0 = WOMEN[century][idx];
+  if(w0) globalIdx = CENTURY_MAP.findIndex(x=>x.name===w0.name);
+  renderFromGlobal(animate);
+}
+
+function renderFromGlobal(animate){
+  const list=getList();
+  const track=document.getElementById('carousel-track');
+  const dotsEl=document.getElementById('dots');
+  track.innerHTML=''; dotsEl.innerHTML='';
+  currentWoman=list[idx];
+
+  // side cards: use global neighbours so wrapping crosses centuries
+  const prevGlobal = (globalIdx - 1 + CENTURY_MAP.length) % CENTURY_MAP.length;
+  const nextGlobal = (globalIdx + 1) % CENTURY_MAP.length;
+  const prevW = CENTURY_MAP[prevGlobal];
+  const nextW = CENTURY_MAP[nextGlobal];
+
+  track.appendChild(makeSideCard(prevW,'left',animate));
+  track.appendChild(makeCenterCard(currentWoman,animate));
+  track.appendChild(makeSideCard(nextW,'right',animate));
+
+  // dots show position within current century only
+  list.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(i===idx?' active':'');
+    d.onclick=()=>goTo(i);
+    dotsEl.appendChild(d);
+  });
+  document.getElementById('era-bg').textContent=century;
+  closePanelSilent();
+}
+
+function makeSideCard(w,side,animate){
+  const el=document.createElement('div');
+  el.className='side-card';
+  el.innerHTML=`<div class="side-photo"><img src="${w.photo}" alt="${w.name}" onerror="this.style.display='none'"><span class="side-ini">${w.initials}</span></div><div class="side-body"><div class="side-name">${w.name}</div><div class="side-field">${w.field}</div></div>`;
+  if(animate) el.style.animation=`${side==='left'?'slideInL':'slideInR'} .48s cubic-bezier(.25,.46,.45,.94) both`;
+  setTimeout(()=>el.classList.add('vis'),30);
+  el.onclick=()=>{const i=getList().findIndex(x=>x.name===w.name);if(i!==-1)goTo(i);};
+  return el;
+}
+
+function makeCenterCard(w,animate){
+  const el=document.createElement('div');
+  el.className='ctr-card';
+  if(animate) el.style.animation='ctrPop .42s cubic-bezier(.25,.46,.45,.94) both';
+  el.innerHTML=`
+    <div class="ctr-bar"><div class="ctr-bar-accent"></div></div>
+    <div class="ctr-top">
+      <div class="ctr-photo">
+        <img src="${w.photo}" alt="${w.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="ctr-photo-fallback">${w.initials}</div>
+      </div>
+      <div class="ctr-info">
+        <div class="ctr-year">${w.keyYear}</div>
+        <div class="ctr-name"><span id="tw-span"></span><span class="ctr-cursor" id="tw-cur"></span></div>
+        <div class="ctr-dates">${w.years}</div>
+        <div class="ctr-chip">${w.field}</div>
+        <div class="ctr-country">${w.country}</div>
+      </div>
+    </div>
+    <div class="ctr-bot">
+      <div class="ctr-tagline">${w.tagline}</div>
+      <div class="ctr-actions">
+        <button class="btn-read" onclick="openWiki('${w.name.replace(/'/g,"\\'")}')">Read more →</button>
+      </div>
+    </div>`;
+  setTimeout(()=>{
+    el.classList.add('animate-in');
+    typeWrite(w.name,'tw-span','tw-cur');
+  },65);
+  return el;
+}
+
+function typeWrite(text,spanId,curId){
+  const span=document.getElementById(spanId);
+  const cur=document.getElementById(curId);
+  if(!span)return;
+  span.textContent='';
+  let i=0;
+  const sp=Math.max(24,70-text.length*2);
+  const t=setInterval(()=>{
+    span.textContent+=text[i]; i++;
+    if(i>=text.length){ clearInterval(t); if(cur)setTimeout(()=>cur.style.display='none',700); }
+  },sp);
+}
+
+// Build a flat sorted array across all centuries
+const CENTURY_MAP = [
+  ...WOMEN["1800s"].map(w=>({...w,_century:"1800s"})),
+  ...WOMEN["1900s"].map(w=>({...w,_century:"1900s"})),
+  ...WOMEN["2000s"].map(w=>({...w,_century:"2000s"}))
+];
+
+// Override getList to use flat global index
+let globalIdx = 0;
+
+function navigate(dir){
+  globalIdx = (globalIdx + dir + CENTURY_MAP.length) % CENTURY_MAP.length;
+  const w = CENTURY_MAP[globalIdx];
+  // update century display only
+  century = w._century;
+  document.getElementById('era-bg').textContent = century;
+  // find local idx for dots
+  idx = WOMEN[century].findIndex(x=>x.name===w.name);
+  renderFromGlobal(true);
+}
+
+function goTo(localIdx){
+  idx = localIdx;
+  const w = WOMEN[century][localIdx];
+  globalIdx = CENTURY_MAP.findIndex(x=>x.name===w.name);
+  renderFromGlobal(true);
+}
+
+function switchCentury(c){
+  // jump to first woman of this era - no visual tab state change
+  const firstIdx = CENTURY_MAP.findIndex(x=>x._century===c);
+  if(firstIdx === -1) return;
+  globalIdx = firstIdx;
+  century = c;
+  idx = 0;
+  renderFromGlobal(false);
+}
+
+function openWiki(name){
+  const url=WIKI[name]||('https://en.wikipedia.org/wiki/'+name.replace(/ /g,'_'));
+  window.open(url,'_blank','noopener,noreferrer');
+}
+
+function togglePanel(){
+  const panel=document.getElementById('panel');
+  const w=currentWoman;
+  if(!panelOpen||doAI){
+    document.getElementById('p-disc').textContent=w.discovery;
+    document.getElementById('p-desc').textContent=w.description;
+    const awList=document.getElementById('p-awards');
+    const awLabel=document.getElementById('p-awards-label');
+    awList.innerHTML='';
+    if(w.awards&&w.awards.length){
+      awLabel.style.display='block';
+      w.awards.forEach(a=>{const li=document.createElement('li');li.textContent=a;awList.appendChild(li);});
+    } else awLabel.style.display='none';
+        panel.classList.add('open');
+    panelOpen=true;
+    } else closePanelSilent();
+}
+
+function closePanelSilent(){
+  document.getElementById('panel').classList.remove('open');
+  panelOpen=false; }
+
+
+let st;
+function handleSearch(v){
+  clearTimeout(st);
+  const tip=document.getElementById('search-tip');
+  tip.classList.remove('show');
+  if(!v.trim())return;
+  st=setTimeout(()=>{
+    const q=v.toLowerCase();
+    for(const c of['1800s','1900s','2000s']){
+      const i=WOMEN[c].findIndex(w=>w.name.toLowerCase().includes(q));
+      if(i!==-1){
+        century=c;
+        idx=i;
+        globalIdx = CENTURY_MAP.findIndex(x=>x.name===WOMEN[c][i].name);
+        render(true); return;
+      }
+    }
+    tip.classList.add('show');
+    setTimeout(()=>tip.classList.remove('show'),3000);
+  },280);
+}
+
+window.addEventListener('resize',()=>render(false));
+</script>
+</body>
+</html>
